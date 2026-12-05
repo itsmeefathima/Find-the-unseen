@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Claim Corner</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#board"><span class="logo" aria-hidden="true">CC</span><h1>Claim Corner</h1></a>
+    <div class="row" id="who"></div>
+    <nav>
+      <a href="#board">Browse</a>
+      <a href="#post">Post item</a>
+      <a href="#messages">Messages<span class="badge" id="unread" hidden></span></a>
+      <a href="#mine">My posts</a>
+      <a href="#help">Help</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="v-board">
+    <div class="hero">
+      <h2>Lost something? Let's help it find its way home.</h2>
+      <p>Report an item, browse the board and message each other without showing phone numbers or emails.</p>
+      <div class="row">
+        <a class="cta" href="#post" data-type="lost">I lost something</a>
+        <a class="cta ghost" href="#post" data-type="found">I found something</a>
+      </div>
+      <p id="stats"></p>
+    </div>
+    <ol class="steps">
+      <li><strong>Post it</strong><span>Say what, where and when. Add a photo if you can.</span></li>
+      <li><strong>Connect</strong><span>Check suggested matches and send a message in the app.</span></li>
+      <li><strong>Return it</strong><span>Meet somewhere safe, then mark the item as returned.</span></li>
+    </ol>
+    <h2 class="section-title">Latest items</h2>
+    <div class="filters">
+      <div class="seg" id="typeSeg" role="group" aria-label="Lost or found">
+        <button data-t="" aria-pressed="true">All</button>
+        <button data-t="lost" aria-pressed="false">Lost</button>
+        <button data-t="found" aria-pressed="false">Found</button>
+      </div>
+      <input id="search" type="search" placeholder="Search: blue bottle, library..." aria-label="Search">
+      <select id="catFilter" aria-label="Category"><option value="">All categories</option></select>
+    </div>
+    <div class="grid" id="board"><p class="empty">Loading the board...</p></div>
+  </section>
+
+  <section id="v-post" hidden>
+    <form class="panel" id="postForm" novalidate>
+      <h2>Post an item</h2>
+      <label>Quick fill: tell it in one sentence<input id="quick" placeholder="I lost my blue bottle near the library yesterday"></label>
+      <button type="button" id="quickBtn">Fill the form for me</button>
+      <div class="row">
+        <label style="display:flex;gap:6px"><input type="radio" name="type" value="lost" checked style="width:auto"> I lost something</label>
+        <label style="display:flex;gap:6px"><input type="radio" name="type" value="found" style="width:auto"> I found something</label>
+      </div>
+      <label>Item name<input name="name" maxlength="60" placeholder="Blue water bottle"></label>
+      <label>Category<select name="category" id="catPost"><option value="">Choose one</option></select></label>
+      <label>Where<input name="place" maxlength="80" placeholder="Basketball court"></label>
+      <label>When<input name="date" type="date"></label>
+      <label>Short description<textarea name="description" maxlength="300" rows="3" placeholder="Colour, brand, marks. If you found it, keep one detail secret to check the owner."></textarea></label>
+      <meter id="strength" min="0" max="5" low="2" high="4" optimum="5" value="0" aria-label="Post strength"></meter>
+      <p class="meta" id="tips">Add details to make your post stronger.</p>
+      <label>Photo (optional)<input type="file" id="photo" accept="image/*"></label>
+      <img id="preview" alt="Photo preview" hidden style="max-height:180px;border-radius:8px;justify-self:start">
+      <p class="meta" id="aiNote" role="status"></p>
+      <p class="meta">Don't write phone numbers or emails. People will message you here.</p>
+      <p class="error" role="alert"></p>
+      <button class="primary">Post to board</button>
+    </form>
+  </section>
+
+  <section id="v-messages" hidden><div id="chats"></div></section>
+  <section id="v-mine" hidden><div class="grid" id="mine"></div></section>
+  <section id="v-help" hidden>
+    <div class="panel">
+      <h2>Help desk</h2>
+      <p class="meta">Ready-made guidance. This is not a live person or a chatbot AI.</p>
+      <div class="msgs" id="helpLog" aria-live="polite"><div class="msg">Hi! Losing things is stressful. What do you need help with?</div></div>
+      <div class="row" id="chips"></div>
+      <form class="send" id="helpForm" style="display:flex;margin-top:10px"><input id="helpInput" placeholder="Type a question" aria-label="Question"><button class="primary">Ask</button></form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Claim Corner</strong> · Helping belongings get home.</p>
+    <p>Demo version: posts and messages are saved only in this browser. <a href="#help">Safety help</a></p>
+  </div>
+</footer>
+
+<dialog id="auth">
+  <form novalidate>
+    <h2>Who are you?</h2>
+    <p class="meta">Enter a name. Others see only this. This demo saves everything in this browser and has no passwords.</p>
+    <label>Name<input name="name" maxlength="30" placeholder="Asha 9B"></label>
+    <p class="error" role="alert"></p>
+    <div class="row"><button class="primary">Continue</button><button type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="claim">
+  <form novalidate>
+    <h2></h2>
+    <p class="meta"></p>
+    <label>Your message<textarea name="message" rows="4" maxlength="500"></textarea></label>
+    <p class="error" role="alert"></p>
+    <div class="row"><button class="primary">Send privately</button><button type="button" data-close>Cancel</button></div>
+  </form>
+</dialog>
+
+<dialog id="next">
+  <form method="dialog"><h2>Posted. What next?</h2><ul id="nextText"></ul><button class="primary">Got it</button></form>
+</dialog>
+
+<dialog id="compare">
+  <form method="dialog"><h2>AI photo match</h2><p class="meta">A high score means the photos look alike. It does not prove they are the same item.</p><div id="compareList"></div><button>Close</button></form>
+</dialog>
+
+<div id="toast" role="status" hidden></div>
+
+<script src="script.js"></script>
+<script>
+  // The two banner buttons also pick Lost or Found on the form
+  for (const link of document.querySelectorAll('.cta')) {
+    link.addEventListener('click', () => document.querySelector(`#postForm [value=${link.dataset.type}]`).checked = true);
+  }
+</script>
+</body>
+</html>
